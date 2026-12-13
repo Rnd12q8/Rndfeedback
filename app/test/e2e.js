@@ -19,7 +19,7 @@ const ok = (c, m) => { if (c) { passes++; } else { fails++; console.log('FAIL:',
   await page.click('#coverTrack'); ok(await vis('#s-track.active'), 'cover track button opens track screen');
   await page.click('#trBack'); ok(await vis('#s-cover.active'), 'back from track returns to cover');
   // ---- موظف: اقتراح مجهول ----
-  await go('who'); await page.click('[data-who="emp"]');
+  await go('home');
   await page.click('.choice.sug');
   ok(await vis('#s-write.active'), 'write screen opens');
   await page.selectOption('#cat', 'تقني');
@@ -65,23 +65,13 @@ const ok = (c, m) => { if (c) { passes++; } else { fails++; console.log('FAIL:',
   await page.click('#sendBtn'); await page.waitForSelector('#s-done.active');
   p = (await st()).calls[2][1]; ok(p.identity.name === 'أحمد محمد علي' && p.identity.dept_id === 4 && p.identity.email === 'a@b.co', 'identity payload');
 
-  // ---- عسكري ----
-  await go('who'); await page.click('#wcExt'); await page.click('#rvExt [data-kind="mil"]');
-  await page.click('.choice.cmp'); await page.selectOption('#cat', 'سلوك أو مخالفة');
+  // ---- تصنيف حسّاس (موظف مجهول) ----
+  await go('home'); await page.click('.choice.cmp'); await page.selectOption('#cat', 'سلوك أو مخالفة');
   ok(await vis('#sensNote'), 'sensitive note shown');
   await page.click('[data-scope="general"]'); await page.fill('#wText', 'بلاغ سلوك');
-  await page.click('#sendBtn'); ok(await vis('#s-write.active'), 'external requires identity');
-  await page.fill('#iName', 'خالد سعد فهد'); await page.fill('#iMil', '12345'); await page.fill('#iWork', 'وزارة الدفاع'); await page.fill('#iPhone', '55512345');
   await page.click('#sendBtn'); await page.waitForSelector('#s-done.active');
-  p = (await st()).calls[3][1]; ok(p.who === 'military' && p.anonymous === false && p.identity.military_no === '12345' && p.category === 'سلوك أو مخالفة', 'military payload');
-
-  // ---- مدني: 12 رقم ----
-  await go('who'); await page.click('#wcExt'); await page.click('#rvExt [data-kind="civ"]');
-  await page.click('.choice.sug'); await page.selectOption('#cat', 'تقني'); await page.click('[data-scope="general"]'); await page.fill('#wText', 'x');
-  await page.fill('#iName', 'سالم ناصر يوسف'); await page.fill('#iCivil', '1234567890'); await page.fill('#iWork', 'شركة'); await page.fill('#iEmail', 's@s.co');
-  await page.click('#sendBtn'); ok(await vis('#s-write.active'), 'civil id 10 digits blocked');
-  await page.fill('#iCivil', '123456789012'); await page.click('#sendBtn'); await page.waitForSelector('#s-done.active');
-  p = (await st()).calls[4][1]; ok(p.who === 'civilian' && p.identity.civil_id === '123456789012', 'civilian payload');
+  p = (await st()).calls[3][1]; ok(p.who === 'employee' && p.anonymous === true && p.category === 'سلوك أو مخالفة', 'sensitive payload');
+  ok(!(await page.content()).includes('من خارج الإدارة') , 'outsider option removed');
 
   // ---- فخ البوتات ----
   await page.evaluate(() => { document.querySelector('#hp').value = 'spam'; });
@@ -97,10 +87,10 @@ const ok = (c, m) => { if (c) { passes++; } else { fails++; console.log('FAIL:',
   await page.fill('#lgPass', 'pw1'); await page.click('#lgBtn'); await page.waitForSelector('#s-panel.active .stats');
   await page.screenshot({ path: path.resolve(__dirname, 'shot-dash.png'), fullPage: true });
   const rows = await page.locator('#dtb tr.row').count();
-  ok(rows === 4, 'sensitive hidden from admin list, rows=' + rows);
+  ok(rows === 4, 'admin sees all incl. sensitive, rows=' + rows);
 
   // فلتر وبحث
-  await page.click('[data-filter="complaint"]'); ok(await page.locator('#dtb tr.row').count() === 1, 'complaint filter');
+  await page.click('[data-filter="complaint"]'); ok(await page.locator('#dtb tr.row').count() === 2, 'complaint filter');
   await page.click('[data-filter="all"]'); await page.fill('#dq', 'الحجز'); ok(await page.locator('#dtb tr.row').count() === 1, 'search');
   await page.fill('#dq', '');
   // تفاصيل الطلب الأول (اقتراح الحجز إلى إدارتين)
@@ -215,7 +205,7 @@ const ok = (c, m) => { if (c) { passes++; } else { fails++; console.log('FAIL:',
 
   // ---- مرفقات + تقييم ----
   const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
-  await go('who'); await page.click('[data-who="emp"]'); await page.click('.choice.cmp');
+  await go('home'); await page.click('.choice.cmp');
   await page.selectOption('#cat', 'إداري'); await page.click('[data-scope="general"]');
   await page.fill('#wText', 'شكوى فيها صور مرفقة');
   await page.setInputFiles('#attIn', [{ name: 'a.png', mimeType: 'image/png', buffer: PNG }, { name: 'b.png', mimeType: 'image/png', buffer: PNG }, { name: 'c.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4') }]);

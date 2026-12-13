@@ -468,7 +468,7 @@ body[data-s="panel"] .desk{max-width:none;border-radius:0;box-shadow:none;min-he
       <div class="stage-e in" style="animation-delay:.25s"><span class="glow"></span><span class="r2"></span><span class="r1"></span><span class="r3"></span><img data-img="emblem" alt="شعار الإدارة العامة للأدلة الجنائية"></div>
       <h1 class="in" style="animation-delay:.45s"><span>البحث والتطوير</span>المقترحات والشكاوى</h1>
       <p class="sub in" style="animation-delay:.6s">نستمع إليك، ونعالج ملاحظاتك بسرّية واحترام.</p>
-      <button class="btn primary go in" style="animation-delay:.75s" data-go="who">ابدأ ←</button>
+      <button class="btn primary go in" style="animation-delay:.75s" data-go="home">ابدأ ←</button>
       <button class="btn go in" style="animation-delay:.85s;margin-top:10px;background:transparent;border:1.5px solid var(--gold);color:#fff" data-go="track" id="coverTrack">🔎 عندي رمز تتبّع، أبي أتابع طلبي</button>
       <a href="#" data-go="privacy" id="coverPrivacy" class="go in" style="animation-delay:.95s;display:block;margin-top:14px;color:#E9D9A6;font-size:14px;font-weight:700;text-align:center;text-decoration:underline">🔒 كيف نحمي هويتك؟</a>
       <a href="#" id="coverQr" class="go in" style="animation-delay:1s;display:block;margin-top:10px;color:#E9D9A6;font-size:14px;font-weight:700;text-align:center;text-decoration:underline">📱 رمز QR للموقع</a>
@@ -480,38 +480,6 @@ body[data-s="panel"] .desk{max-width:none;border-radius:0;box-shadow:none;min-he
 </section>
 
 <!-- ============ من أنت؟ ============ -->
-<section class="screen" id="s-who">
-  <div class="phone">
-    <div class="flag"><i></i><i></i><i></i><i></i></div>
-    <div class="hero" style="padding-bottom:62px">
-      <span class="corner-bl" style="bottom:36px"></span><span class="corner-br" style="bottom:36px"></span>
-      <div class="org"><img data-img="emblem" alt=""><div><h3>الإدارة العامة للأدلة الجنائية</h3><small>GENERAL DEPARTMENT OF FORENSIC SCIENCE</small></div></div>
-    </div>
-    <div class="sheet" style="margin-top:-38px">
-      <h2>من أنت؟</h2>
-      <p class="lead">اختر صفتك لنعرض لك الخطوات المناسبة.</p>
-      <button class="wcard" data-who="emp">
-        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
-        <div><b>موظف في الإدارة</b><span class="d">أعمل في الإدارة العامة للأدلة الجنائية.</span></div>
-      </button>
-      <button class="wcard" data-who="ext" id="wcExt">
-        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg></span>
-        <div><b>من خارج الإدارة</b><span class="d">من جهة أخرى، عسكري أو مدني.</span></div>
-      </button>
-      <div class="rv" id="rvExt">
-        <label class="f">هل أنت:</label>
-        <div class="seg">
-          <button type="button" data-kind="mil"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg>عسكري</button>
-          <button type="button" data-kind="civ"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>مدني</button>
-        </div>
-      </div>
-      <div class="btns"><button class="btn ghost" data-go="cover">رجوع</button></div>
-    </div>
-    <div class="foot"><img data-img="rnd" alt=""><p>جميع البلاغات تُعامل بسرّية تامة</p></div>
-    <div class="flag"><i></i><i></i><i></i><i></i></div>
-  </div>
-</section>
-
 <!-- ============ ① الرئيسية ============ -->
 <section class="screen" id="s-home">
   <div class="phone">
@@ -531,7 +499,7 @@ body[data-s="panel"] .desk{max-width:none;border-radius:0;box-shadow:none;min-he
     </div>
 
     <div class="sheet">
-      <div class="whochip">أنت: <b id="whoTxt">موظف في الإدارة</b> · <a href="#" data-go="who">تغيير</a></div>
+      
       <h2>كيف نقدر نخدمك؟</h2>
       <p class="lead">اختر نوع الطلب لتبدأ.</p>
       <div class="choices">

@@ -64,7 +64,7 @@
     async setPassword(pw) { if (pw === 'weakweakweak') throw new Error('weak'); st.setpw = pw; st.me = st.users[0]; },
     async resetPassword(e) { st.reset = e; },
     async signOut() { st.me = null; st.listener = null; },
-    async requests() { return st.reqs.filter((r) => !r.is_sensitive).slice().reverse().map((r) => ({ ...r, code: undefined })); },
+    async requests() { return st.reqs.slice().reverse().map((r) => ({ ...r, code: undefined })); },
     async requestDepts() { return st.rd; },
     async request(id) { const r = st.reqs.find((x) => x.id === id); return { request: r, depts: st.rd.filter((x) => x.request_id === id), messages: st.msgs.filter((m) => m.request_id === id), audit: st.audit.filter((a) => a.request_id === id), files: (st.files || []).filter((x) => x.request_id === id).map((x) => ({ id: x.id, mime: x.mime, size: x.size, created_at: x.created_at })) }; },
     async open(id) { const r = st.reqs.find((x) => x.id === id); if (r && !r.first_opened_at) r.first_opened_at = new Date().toISOString(); log('opened', id); },

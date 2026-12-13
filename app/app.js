@@ -44,8 +44,6 @@ function show(id) {
   document.body.dataset.s = id;
   window.scrollTo({ top: 0 });
   if (id === 'write') { wReset(); attClear(); }
-  if (id === 'home') $('#whoTxt').textContent = WHO_T[U.who];
-  if (id === 'who') { $('#rvExt').classList.remove('on'); $('#wcExt').classList.remove('sel'); }
   if (id === 'track') { $('#trOut').innerHTML = ''; $('#trErr').textContent = ''; }
   if (id !== 'panel') stopPanel();
 }

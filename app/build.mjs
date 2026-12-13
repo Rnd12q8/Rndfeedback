@@ -37,6 +37,10 @@ p = p.replace(/<div class="attach">.*?<\/div>/s, '<div class="attach" id="attBtn
 p = p.replace('id="coverTrack">', 'id="coverTrack">');
 p = p.replace(/(<button class="btn go in"[^>]*id="coverTrack">[^<]*<\/button>)/,
   '$1\n      <a href="#" data-go="privacy" id="coverPrivacy" class="go in" style="animation-delay:.95s;display:block;margin-top:14px;color:#E9D9A6;font-size:14px;font-weight:700;text-align:center;text-decoration:underline">🔒 كيف نحمي هويتك؟</a>\n      <a href="#" id="coverQr" class="go in" style="animation-delay:1s;display:block;margin-top:10px;color:#E9D9A6;font-size:14px;font-weight:700;text-align:center;text-decoration:underline">📱 رمز QR للموقع</a>');
+// حذف مسار «من خارج الإدارة»: الموقع للموظفين فقط، فنبدأ مباشرة من اختيار نوع الطلب
+p = p.replace(/<section class="screen" id="s-who">[\s\S]*?<\/section>\s*/, '');
+p = p.replace(/<div class="whochip">[\s\S]*?<\/div>/, '');
+p = p.split('data-go="who"').join('data-go="home"');
 // فخ البوتات (مخفي عن البشر)
 p = p.replace('<div id="idBlock">', '<div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>الموقع<input id="hp" name="website" tabindex="-1" autocomplete="off"></label></div>\n        <div id="idBlock">');
 // شاشة التتبّع: ديناميكية بالكامل
