@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>المقترحات والشكاوى | الإدارة العامة للأدلة الجنائية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#041227; --navy-900:#061836; --navy-800:#0A2550; --navy-700:#103376; --navy-600:#1B4A9A;
+  --gold:#C9A55C; --gold-deep:#A8873F; --gold-soft:#F5EDD8;
+  --green:#2E8B63; --green-soft:#E3F2EA; --green-ink:#1F6446;
+  --red:#C8323C; --red-soft:#FBE7E8;
+  --amber:#C98A1B; --amber-soft:#FBF0D8;
+  --blue-soft:#E4ECFA; --blue-ink:#1B4A9A;
+  --paper:#F3F5F9; --surface:#fff; --ink:#12213F; --muted:#5E6B85; --line:#DCE2EE;
+  --radius-l:22px; --radius-m:14px; --radius-s:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Cairo",system-ui,Tahoma,sans-serif;background:#1d2433;color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+
+/* ===== شريط التنقل بين الشاشات (خارج التصميم) ===== */
+.switcher{position:sticky;top:0;z-index:100;background:#0d1220;border-bottom:1px solid #2a3350;padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.switcher b{color:#9fb0d6;font-size:12px;margin-inline-end:6px}
+.switcher button{background:#1b2440;color:#cdd8f2;padding:6px 14px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid #2d3a63}
+.switcher button.on{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.switcher .sep{width:1px;height:20px;background:#2d3a63;margin:0 6px}
+.stage{padding:26px 14px 60px;display:flex;justify-content:center}
+.screen{display:none;width:100%}
+.screen.active{display:block;animation:in .3s ease both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* =====================================================
+   الواجهة العامة (جوال)
+   ===================================================== */
+.phone{max-width:420px;margin:0 auto;background:var(--paper);border-radius:34px;overflow:hidden;box-shadow:0 30px 80px -20px #000,0 0 0 8px #0a0f1c,0 0 0 9px #2a3350;position:relative}
+.flag{display:flex;height:7px;direction:ltr}
+.flag i{flex:1}
+.flag i:nth-child(1){background:#0b0b0b}.flag i:nth-child(2){background:#1f9a55}.flag i:nth-child(3){background:#F2EEE3}.flag i:nth-child(4){background:#D2162F}
+
+.hero{position:relative;color:#fff;padding:22px 22px 86px;
+  background:
+   repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 1px,transparent 1px 14px),
+   radial-gradient(120% 90% at 50% 0%,#17458f 0%,transparent 60%),
+   linear-gradient(180deg,var(--navy-800),var(--navy-950))}
+.hero::before,.hero::after{content:"";position:absolute;width:30px;height:30px;border:2px solid var(--gold);opacity:.9}
+.hero::before{top:16px;left:16px;border-right:0;border-bottom:0}
+.hero::after{top:16px;right:16px;border-left:0;border-bottom:0;display:none}
+.hero .corner-br,.hero .corner-bl{position:absolute;bottom:60px;width:30px;height:30px;border:2px solid var(--gold);opacity:.9}
+.hero .corner-bl{left:16px;border-right:0;border-top:0}
+.hero .corner-br{right:16px;border-left:0;border-top:0}
+.hero .wm{position:absolute;inset:0;display:grid;place-items:center;opacity:.07;pointer-events:none}
+.hero .wm img{width:300px;filter:grayscale(1) brightness(2)}
+.org{position:relative;display:flex;align-items:center;gap:12px;margin-top:6px}
+.org img{width:54px;height:54px;border-radius:50%;box-shadow:0 0 0 2px rgba(201,165,92,.6)}
+.org h3{font-size:16px;font-weight:800;color:var(--gold);line-height:1.3}
+.org small{display:block;font-size:10.5px;letter-spacing:.4px;color:#b9c6e3;direction:ltr;text-align:right;font-weight:500}
+.hero-title{position:relative;margin-top:30px;text-align:center}
+.hero-title .eyebrow{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);border:1px solid rgba(201,165,92,.5);padding:2px 14px;border-radius:99px;margin-bottom:10px}
+.hero-title h1{font-size:30px;font-weight:900;line-height:1.3}
+.hero-title p{font-size:14px;color:#c4d0ea;margin-top:6px}
+
+.sheet{position:relative;margin:-58px 16px 0;background:var(--surface);border-radius:var(--radius-l);padding:22px 18px;box-shadow:0 24px 50px -26px rgba(6,24,54,.55);border:1px solid var(--line)}
+.sheet h2{font-size:21px;font-weight:800;line-height:1.35}
+.sheet .lead{font-size:14px;color:var(--muted);margin:2px 0 16px}
+
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{display:flex;flex-direction:column;gap:10px;text-align:right;border:2px solid var(--line);border-radius:18px;padding:16px 14px;background:#fff;transition:.2s}
+.choice .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
+.choice b{font-size:18px;font-weight:800;display:block;line-height:1.3}
+.choice span{font-size:12.5px;color:var(--muted);line-height:1.55}
+.choice.sug .ic{background:var(--green-soft);color:var(--green)}
+.choice.cmp .ic{background:var(--gold-soft);color:var(--gold-deep)}
+.choice.sug:hover,.choice.sug.sel{border-color:var(--green);background:#F5FBF8;transform:translateY(-2px)}
+.choice.cmp:hover,.choice.cmp.sel{border-color:var(--gold);background:#FFFBF2;transform:translateY(-2px)}
+
+.trust{display:grid;gap:10px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.trust div{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted)}
+.trust svg{flex:0 0 20px;color:var(--gold-deep);margin-top:2px}
+.trust b{color:var(--ink);font-weight:700}
+
+.track{margin:14px 16px 0;background:var(--navy-800);border-radius:var(--radius-m);padding:14px;color:#fff;display:flex;gap:10px;align-items:center;border:1px solid #1b3b78}
+.track svg{color:var(--gold);flex:0 0 24px}
+.track div{flex:1;font-size:13px;line-height:1.4}
+.track div b{display:block;font-size:14.5px}
+.track .btn{padding:8px 14px;font-size:13px}
+
+.foot{margin-top:26px;background:linear-gradient(180deg,var(--navy-900),var(--navy-950));padding:22px 16px 18px;text-align:center;position:relative}
+.foot::before,.foot::after{content:"";position:absolute;bottom:34px;width:24px;height:24px;border:2px solid var(--gold);opacity:.8}
+.foot::before{left:16px;border-right:0;border-top:0}.foot::after{right:16px;border-left:0;border-top:0}
+.foot img{height:44px;opacity:.95}
+.foot p{font-size:11px;color:#8da0c9;margin-top:6px}
+
+/* خطوات */
+.steps{display:flex;gap:6px;margin-bottom:14px}
+.steps i{flex:1;height:5px;border-radius:99px;background:var(--line)}
+.steps i.on{background:var(--gold)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px}
+.chip.sug{background:var(--green-soft);color:var(--green-ink)}
+.chip.cmp{background:var(--gold-soft);color:var(--gold-deep)}
+label.f{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+label.f small{color:var(--muted);font-weight:500}
+.inp,.txt,.sel{width:100%;border:1.5px solid var(--line);background:#FAFBFD;border-radius:var(--radius-m);padding:12px 14px;outline:none;transition:.2s}
+.txt{min-height:140px;resize:vertical}
+.inp:focus,.txt:focus,.sel:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(201,165,92,.18)}
+.count{font-size:12px;color:var(--muted);text-align:left;direction:ltr;margin-top:4px}
+.toggle{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#F6F8FC;border:1.5px solid var(--line);border-radius:var(--radius-m);padding:12px 14px;margin-top:14px}
+.toggle b{font-size:14px;display:block}
+.toggle small{font-size:12px;color:var(--muted)}
+.sw{width:46px;height:26px;border-radius:99px;background:var(--gold);position:relative;flex:0 0 46px}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.attach{display:flex;gap:10px;align-items:center;border:1.5px dashed var(--line);border-radius:var(--radius-m);padding:12px 14px;color:var(--muted);font-size:13px;margin-top:6px}
+.note-box{display:flex;gap:10px;background:var(--gold-soft);border:1px solid #E6D6A8;border-radius:var(--radius-m);padding:12px 14px;font-size:13px;margin-top:14px;color:#6b5420}
+.note-box svg{flex:0 0 20px;color:var(--gold-deep);margin-top:2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 20px;font-weight:700;transition:.2s}
+.btn.primary{background:linear-gradient(180deg,#D4B16A,var(--gold-deep));color:#1b1404;box-shadow:0 8px 18px -10px rgba(168,135,63,.9)}
+.btn.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.navy{background:var(--navy-800);color:#fff}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn.danger{background:var(--red);color:#fff}
+.btn.small{padding:7px 14px;font-size:13px;border-radius:10px}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns .btn{flex:1}.btns .btn.ghost{flex:0 0 auto}
+
+.done{text-align:center}
+.done .okc{width:72px;height:72px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:4px auto 12px;box-shadow:0 0 0 8px #F1F8F4}
+.codebox{margin:16px 0 6px;background:var(--navy-900);color:#fff;border-radius:var(--radius-m);padding:16px;position:relative;overflow:hidden}
+.codebox small{color:#9fb0d6;font-size:12px}
+.codebox .code{font-size:26px;font-weight:900;letter-spacing:3px;color:var(--gold);direction:ltr;margin:2px 0 10px}
+.codebox::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 1px,transparent 1px 12px)}
+.codebox>*{position:relative}
+
+.timeline{position:relative;margin:14px 0 4px;padding-right:26px}
+.timeline::before{content:"";position:absolute;right:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl{position:relative;padding:0 0 18px}
+.tl::before{content:"";position:absolute;right:-26px;top:5px;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--line)}
+.tl.done::before{background:var(--green);border-color:var(--green);box-shadow:inset 0 0 0 4px #fff}
+.tl.now::before{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 5px rgba(201,165,92,.25),inset 0 0 0 4px #fff}
+.tl b{display:block;font-size:14.5px}
+.tl small{color:var(--muted);font-size:12.5px}
+.reply{background:#F6F8FC;border:1px solid var(--line);border-radius:var(--radius-m);padding:12px 14px;margin-top:8px;font-size:13.5px}
+.reply b{font-size:12.5px;color:var(--navy-700)}
+
+/* =====================================================
+   لوحة المسؤول (حاسوب)
+   ===================================================== */
+.desk{max-width:1280px;margin:0 auto;background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px -20px #000,0 0 0 1px #2a3350;display:grid;grid-template-columns:260px 1fr;min-height:760px}
+.side{background:linear-gradient(180deg,var(--navy-900),var(--navy-950));color:#cdd8f2;display:flex;flex-direction:column;position:relative}
+.side::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 1px,transparent 1px 14px);pointer-events:none}
+.side>*{position:relative}
+.side .flag{height:5px}
+.side .brand{display:flex;gap:10px;align-items:center;padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.side .brand img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px rgba(201,165,92,.55)}
+.side .brand b{display:block;color:var(--gold);font-size:14.5px;line-height:1.3}
+.side .brand small{font-size:11px;color:#8da0c9}
+.nav{padding:14px 12px;display:grid;gap:2px}
+.nav .grp{font-size:11px;color:#7387b3;padding:12px 12px 4px;font-weight:700;letter-spacing:.5px}
+.nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#cdd8f2;font-size:14.5px;font-weight:600;text-decoration:none;position:relative}
+.nav a svg{flex:0 0 20px;opacity:.85}
+.nav a:hover{background:rgba(255,255,255,.06)}
+.nav a.on{background:rgba(201,165,92,.14);color:#fff}
+.nav a.on::after{content:"";position:absolute;right:-12px;top:8px;bottom:8px;width:4px;border-radius:4px 0 0 4px;background:var(--gold)}
+.nav .pill{margin-right:auto;background:var(--red);color:#fff;font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px}
+.nav .lock{margin-right:auto;color:var(--gold)}
+.side .me{margin-top:auto;padding:14px 16px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:10px;align-items:center}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#1b1404;font-weight:800;display:grid;place-items:center;flex:0 0 38px}
+.side .me b{display:block;color:#fff;font-size:13.5px;line-height:1.3}
+.side .me small{font-size:11px;color:#8da0c9}
+
+.main{min-width:0;display:flex;flex-direction:column}
+.top{display:flex;gap:14px;align-items:center;padding:14px 26px;background:#fff;border-bottom:1px solid var(--line);position:relative}
+.top h1{font-size:20px;font-weight:800}
+.search{flex:1;max-width:380px;margin-right:18px;display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:7px 12px;color:var(--muted);font-size:14px}
+.top .sp{flex:1}
+.bell{position:relative;width:42px;height:42px;border-radius:12px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;color:var(--navy-700)}
+.bell .badge{position:absolute;top:-6px;left:-6px;min-width:20px;height:20px;border-radius:99px;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,50,60,.5)}50%{box-shadow:0 0 0 6px rgba(200,50,60,0)}}
+.dd{position:absolute;top:62px;left:26px;width:360px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 50px -16px rgba(6,24,54,.45);z-index:20;display:none;overflow:hidden}
+.dd.open{display:block}
+.dd header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:800}
+.dd header a{font-size:12.5px;color:var(--blue-ink);font-weight:600}
+.nt{display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid #EEF1F7;font-size:13.5px}
+.nt:hover{background:#FAFBFE}
+.nt .d{flex:0 0 10px;height:10px;border-radius:50%;margin-top:8px;background:var(--gold)}
+.nt .d.urgent{background:var(--red)}
+.nt small{display:block;color:var(--muted);font-size:12px}
+.nt.read{opacity:.6}.nt.read .d{background:var(--line)}
+
+.content{padding:24px 26px;display:grid;gap:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius-m);padding:16px 18px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:var(--c,var(--gold))}
+.stat small{color:var(--muted);font-weight:600;font-size:13px}
+.stat b{display:block;font-size:34px;font-weight:900;line-height:1.2;color:var(--navy-800)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.stat span.up{color:var(--green-ink);font-weight:700}
+.stat span.down{color:var(--red);font-weight:700}
+
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius-m);padding:18px 20px}
+.panel h3{font-size:16px;font-weight:800;margin-bottom:2px}
+.panel .sub{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:150px;padding-top:8px;border-bottom:1px solid var(--line)}
+.bars .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:0;height:100%}
+.bars .col div{width:100%;max-width:34px}
+.bars .s{background:var(--green);border-radius:6px 6px 0 0}
+.bars .c{background:var(--gold);border-radius:0}
+.bars-l{display:flex;gap:14px;margin-top:6px}
+.bars-l span{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:6px;vertical-align:middle}
+.sla-row{display:flex;justify-content:space-between;font-size:13px;margin:12px 0 4px}
+.meter{height:9px;border-radius:99px;background:#EAEEF6;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),#5bb88f)}
+.meter.warn i{background:linear-gradient(90deg,var(--amber),#e6b457)}
+
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+button.f{padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:var(--muted)}
+button.f.on{background:var(--navy-800);border-color:var(--navy-800);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:right;font-size:12px;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line);background:#FAFBFD}
+td{padding:12px 10px;border-bottom:1px solid #EEF1F7;vertical-align:middle}
+tr.row{cursor:pointer}
+tr.row:hover td{background:#F8FAFE}
+.id{font-weight:700;color:var(--navy-700);direction:ltr;display:inline-block;font-size:13px}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.tag.sug{background:var(--green-soft);color:var(--green-ink)}
+.tag.cmp{background:var(--gold-soft);color:var(--gold-deep)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:99px}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.new{background:var(--blue-soft);color:var(--blue-ink)}
+.st.rev{background:var(--amber-soft);color:#8a5d0a}
+.st.wait{background:#EFE9FA;color:#5b3fa3}
+.st.ok{background:var(--green-soft);color:var(--green-ink)}
+.st.late{background:var(--red-soft);color:var(--red)}
+.pri{font-size:12.5px;font-weight:700}
+.pri.hi{color:var(--red)}.pri.md{color:var(--amber)}.pri.lo{color:var(--muted)}
+.sla{font-size:12.5px;font-weight:700}
+.sla.ok{color:var(--green-ink)}.sla.warn{color:var(--amber)}.sla.bad{color:var(--red)}
+.anon{display:inline-flex;gap:4px;align-items:center;color:var(--muted);font-size:12.5px}
+
+/* تسجيل الدخول */
+.login{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px -20px #000,0 0 0 1px #2a3350;min-height:560px}
+.login .l{position:relative;color:#fff;padding:36px;background:
+  repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 1px,transparent 1px 14px),
+  radial-gradient(120% 90% at 50% 0%,#17458f 0%,transparent 60%),linear-gradient(180deg,var(--navy-800),var(--navy-950));display:flex;flex-direction:column;justify-content:space-between}
+.login .l::before{content:"";position:absolute;top:18px;left:18px;width:34px;height:34px;border:2px solid var(--gold);border-right:0;border-bottom:0}
+.login .l::after{content:"";position:absolute;bottom:18px;right:18px;width:34px;height:34px;border:2px solid var(--gold);border-left:0;border-top:0}
+.login .l img.em{width:70px;height:70px;border-radius:50%;box-shadow:0 0 0 3px rgba(201,165,92,.55)}
+.login .l h2{font-size:30px;font-weight:900;line-height:1.3;margin-top:16px}
+.login .l p{color:#b9c6e3;margin-top:8px;max-width:320px}
+.login .l img.rd{height:40px;align-self:flex-start;opacity:.95}
+.login .r{background:#fff;padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+.login .r h3{font-size:22px;font-weight:800}
+.login .r .lead{color:var(--muted);font-size:14px;margin-bottom:8px}
+.otp{display:flex;gap:8px;direction:ltr;margin-top:4px}
+.otp i{flex:1;height:46px;border:1.5px solid var(--line);border-radius:10px;background:#FAFBFD}
+
+/* تفاصيل الطلب */
+.detail{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.crumb{font-size:13px;color:var(--muted)}
+.crumb a{color:var(--blue-ink);font-weight:600}
+.msg{background:#fff;border:1px solid var(--line);border-radius:var(--radius-m);padding:20px}
+.msg .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.msg p{font-size:15.5px;line-height:1.95}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;font-size:14px}
+.kv dt{color:var(--muted);font-weight:600}
+.kv dd{font-weight:600}
+.lockbox{border:1.5px dashed var(--gold);background:linear-gradient(180deg,#FFFCF3,#FBF5E2);border-radius:var(--radius-m);padding:16px}
+.lockbox .h{display:flex;gap:10px;align-items:center;font-weight:800}
+.lockbox .h svg{color:var(--gold-deep)}
+.lockbox .blur{margin:10px 0;filter:blur(5px);user-select:none;font-weight:700;letter-spacing:1px}
+.lockbox small{display:block;color:#6b5420;font-size:12.5px;margin-bottom:10px}
+.audit{font-size:12.5px;color:var(--muted);display:grid;gap:8px}
+.audit div{display:flex;gap:8px}
+.audit i{flex:0 0 8px;height:8px;border-radius:50%;background:var(--gold);margin-top:8px}
+.audit b{color:var(--ink)}
+.tabs{display:flex;gap:4px;background:#EEF1F7;border-radius:12px;padding:4px;margin-bottom:12px}
+.tabs button{flex:1;padding:7px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--muted)}
+.tabs button.on{background:#fff;color:var(--navy-800);box-shadow:0 2px 6px rgba(6,24,54,.1)}
+.modal{position:fixed;inset:0;background:rgba(4,18,39,.65);backdrop-filter:blur(3px);z-index:200;display:none;place-items:center;padding:16px}
+.modal.open{display:grid}
+.modal .box{background:#fff;border-radius:20px;max-width:460px;width:100%;padding:24px;box-shadow:0 30px 80px -10px #000;position:relative}
+.modal .box::before{content:"";position:absolute;top:0;right:24px;left:24px;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold-deep));border-radius:0 0 4px 4px}
+.modal h3{font-size:19px;font-weight:800;display:flex;gap:10px;align-items:center}
+.modal h3 svg{color:var(--gold-deep)}
+
+@media(max-width:1000px){
+  .desk{grid-template-columns:1fr}.side{display:none}
+  .stats{grid-template-columns:1fr 1fr}.grid2,.detail,.login{grid-template-columns:1fr}
+  .login .l{display:none}
+}
+
+.bell.muted{opacity:.55}
+.bell.muted::after{content:"";position:absolute;width:26px;height:2px;background:var(--red);transform:rotate(-45deg);border-radius:2px}
+.toast{position:fixed;top:78px;left:50%;transform:translateX(-50%) translateY(-20px);background:var(--navy-900);color:#fff;border:1px solid var(--gold);border-radius:14px;padding:10px 18px;font-weight:700;font-size:14px;z-index:300;opacity:0;pointer-events:none;transition:.35s;box-shadow:0 20px 40px -10px #000}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast b{color:var(--gold)}
+
+.rv{display:none}.rv.on{display:block;animation:in .3s ease both}
+.rvb{display:none}.rvb.on{display:inline-flex}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 10px;font-weight:800;font-size:16px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:.2s}
+.seg button svg{color:var(--gold-deep)}
+.seg button.sel{border-color:var(--gold);background:#FFFBF2}
+.dlist{display:grid;gap:8px}
+.dopt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font-weight:600;text-align:right;width:100%;font-size:14.5px}
+.dopt i{flex:0 0 22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;color:#fff;font-size:14px;font-weight:900}
+.dopt.sel{border-color:var(--gold);background:#FFFBF2}
+.dopt.sel i{border-color:var(--gold-deep);background:var(--gold-deep)}
+.dopt.sel i::after{content:'✓'}
+.sumrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.trail{display:grid}
+.tr{display:flex;gap:12px;position:relative;padding-bottom:16px}
+.tr::before{content:"";position:absolute;right:13px;top:30px;bottom:2px;width:2px;background:var(--line)}
+.tr:last-child{padding-bottom:0}.tr:last-child::before{display:none}
+.tr .ic{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--green-soft);color:var(--green-ink);z-index:1}
+.tr.wait .ic{background:var(--amber-soft);color:#8a5d0a}
+.tr b{display:block;font-size:14px}
+.tr small{color:var(--muted);font-size:12.5px}
+.tr .q{background:#F6F8FC;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:6px;font-size:13.5px}
+.mail{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;font-size:13.5px}
+.mail .mh{background:#F1F4FA;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12.5px;display:grid;gap:2px}
+.mail .mh b{color:var(--ink)}
+.mail .mb{padding:14px}
+.rolecard{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.rolecard b{display:block;font-size:14.5px}
+.rolecard p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.rolecard.add{border-style:dashed;text-align:center;color:var(--muted);font-weight:700}
+.st.gray{background:#EEF1F7;color:var(--muted)}
+
+/* غلاف + من أنت */
+.cover{min-height:800px;display:flex;flex-direction:column}
+.cv{flex:1;position:relative;color:#fff;text-align:center;padding:26px 24px 20px;display:flex;flex-direction:column;align-items:center;overflow:hidden;
+ background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 1px,transparent 1px 14px),
+ radial-gradient(90% 52% at 50% 36%,#1d56b3 0%,rgba(23,69,143,.55) 36%,transparent 72%),
+ linear-gradient(180deg,var(--navy-800),var(--navy-950))}
+.cv .br{position:absolute;width:34px;height:34px;border:2px solid var(--gold);opacity:.9}
+.cv .br.c1{top:18px;left:18px;border-right:0;border-bottom:0}.cv .br.c2{top:18px;right:18px;border-left:0;border-bottom:0}
+.cv .br.c3{bottom:18px;left:18px;border-right:0;border-top:0}.cv .br.c4{bottom:18px;right:18px;border-left:0;border-top:0}
+.cv .top-t{margin-top:22px;font-size:14px;color:var(--gold);font-weight:800}
+.cv .top-t small{display:block;font-size:10.5px;color:#9fb0d6;direction:ltr;font-weight:500;letter-spacing:.6px}
+.stage-e{position:relative;width:190px;height:190px;margin:36px auto 28px;display:grid;place-items:center}
+.stage-e .glow{position:absolute;inset:-46px;border-radius:50%;background:radial-gradient(circle,rgba(201,165,92,.34),transparent 65%);animation:glow 4s ease-in-out infinite}
+.stage-e .r1{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(201,165,92,.6);animation:spin 50s linear infinite}
+.stage-e .r2{position:absolute;inset:-22px;border-radius:50%;border:1px solid rgba(201,165,92,.28)}
+.stage-e .r3{position:absolute;inset:14px;border-radius:50%;border:1px solid rgba(201,165,92,.5)}
+.stage-e img{width:132px;height:132px;border-radius:50%;position:relative;box-shadow:0 0 0 3px rgba(201,165,92,.85),0 24px 50px -10px rgba(0,0,0,.75);animation:floaty 6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{50%{opacity:.6;transform:scale(1.08)}}
+@keyframes floaty{50%{transform:translateY(-6px)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cv .in{opacity:0;animation:rise .8s ease forwards}
+.cv h1{font-size:36px;font-weight:900;line-height:1.25}
+.cv h1 span{display:block;font-size:15px;font-weight:700;color:var(--gold);letter-spacing:.5px;margin-bottom:6px}
+.cv p.sub{color:#c4d0ea;font-size:14.5px;margin-top:8px;max-width:290px}
+.cv .go{margin-top:26px;min-width:230px;font-size:17px;padding:14px 26px}
+.cv .pts{display:flex;gap:16px;justify-content:center;margin-top:22px;font-size:12px;color:#aebfe0}
+.cv .pts span{display:flex;align-items:center;gap:5px}
+.cv .rdlogo{margin-top:auto;padding-top:22px}.cv .rdlogo img{height:42px}
+@media (prefers-reduced-motion:reduce){.stage-e *,.cv .in{animation:none!important;opacity:1}}
+.wcard{display:flex;gap:14px;align-items:center;text-align:right;width:100%;border:2px solid var(--line);border-radius:18px;padding:16px;background:#fff;transition:.2s;margin-bottom:12px}
+.wcard .ic{width:52px;height:52px;border-radius:15px;background:var(--blue-soft);color:var(--blue-ink);display:grid;place-items:center;flex:0 0 52px}
+.wcard b{font-size:18px;font-weight:800;display:block;line-height:1.3}
+.wcard span.d{font-size:13px;color:var(--muted)}
+.wcard:hover,.wcard.sel{border-color:var(--gold);background:#FFFBF2}
+.whochip{display:inline-flex;gap:8px;align-items:center;background:#F1F4FA;border:1px solid var(--line);border-radius:99px;padding:3px 14px;font-size:12.5px;margin-bottom:12px}
+.whochip a{color:var(--blue-ink);font-weight:700;text-decoration:none}
+.fld{display:none}.fld.on{display:block}
+.rq{color:var(--muted)}.rq.req{color:var(--red);font-weight:700}
+label.f small.rq.req{color:var(--red);font-weight:700}
+.err{color:var(--red);font-size:12.5px;margin-top:4px}
+.inp.bad,.sel.bad{border-color:var(--red);background:#FFF8F8}
+button.sw{border:0;background:var(--gold);cursor:pointer}
+.sw.off{background:#C5CCDB}.sw.off::after{right:auto;left:3px}
+
+.switcher{display:none}
+/* ===== تجاوب مع حجم الجهاز ===== */
+.stage{padding:0 0 40px;display:block}
+.phone{max-width:none;border-radius:0;box-shadow:none;min-height:100vh}
+@media (min-width:720px){
+  .stage{padding:26px 20px 60px}
+  .phone{max-width:760px;margin:0 auto;border-radius:26px;min-height:0;box-shadow:0 30px 80px -20px #000,0 0 0 1px #2a3350}
+  .cover{min-height:min(860px,calc(100vh - 52px))}
+  .sheet{margin-left:32px;margin-right:32px;padding:28px 30px}
+  .hero{padding:28px 32px 90px}
+  .hero-title h1{font-size:38px}
+  .cv h1{font-size:44px}.cv p.sub{max-width:420px;font-size:16px}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .dlist{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1100px){ .phone{max-width:860px} }
+/* لوحة المسؤول: تملأ الشاشة بعرضها (لاندسكيب) */
+body[data-s="panel"] .stage{padding:0}
+body[data-s="panel"] .desk{max-width:none;border-radius:0;box-shadow:none;min-height:100vh}
+body[data-s="login"] .stage,body[data-s="setpw"] .stage{padding:24px 14px}
+@media (max-width:1000px){
+  .desk{display:block}
+  .side{display:block!important;position:relative}
+  .side .brand,.side .me{display:none}
+  .side .nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px}
+  .side .nav .grp{display:none}
+  .side .nav a{white-space:nowrap;flex:0 0 auto}
+  .side>a#logout{position:static;display:block;margin:0;padding:0 16px 10px;font-size:12px;text-align:left}
+  .top{flex-wrap:wrap;gap:8px}
+  .top .search{display:none}
+  .content{padding:14px}
+  table{font-size:13px}
+}
+@media (max-width:560px){ .stats{grid-template-columns:1fr 1fr!important} .top h1{font-size:18px} }
+
+.err{color:#b3261e;font-size:13px;font-weight:600;min-height:0}
+.modal{position:fixed;inset:0;background:rgba(4,18,39,.6);display:none;place-items:center;z-index:200;padding:16px}
+.modal.open{display:grid}
+.modal .box{background:#fff;border-radius:18px;padding:22px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+.dchk{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.dchk label{display:flex;gap:6px;align-items:center;background:#EEF1F7;border-radius:10px;padding:6px 10px;font-size:13px;cursor:pointer}
+.row{cursor:pointer}
+.spin{padding:40px;text-align:center;color:var(--muted)}
+.attach{cursor:pointer}
+.alist{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.athumb{position:relative;width:74px;height:74px;border-radius:10px;overflow:hidden;border:1px solid #D9DFEC}
+.athumb img{width:100%;height:100%;object-fit:cover}
+.athumb button{position:absolute;top:2px;inset-inline-start:2px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(4,18,39,.75);color:#fff;font-size:15px;line-height:1;cursor:pointer}
+.pv{margin:12px 0 0;padding:0 18px;display:grid;gap:10px;font-size:14.5px;line-height:1.7}
+.rate{margin-top:18px;padding:14px;border:1px solid #E5D9AE;background:#FFFBEF;border-radius:14px}
+.stars{display:flex;gap:4px;margin:8px 0;direction:ltr;justify-content:flex-end}
+.stars button{border:0;background:none;font-size:34px;line-height:1;color:#C9CFDC;cursor:pointer;padding:0 2px}
+.stars button.on{color:#D4A017}
+.fthumbs{display:flex;flex-wrap:wrap;gap:8px}
+.fthumbs button{border:1px solid #D9DFEC;background:#EEF1F7;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+.imgmodal{position:fixed;inset:0;background:rgba(4,18,39,.86);display:grid;place-items:center;z-index:300;padding:16px}
+.imgmodal img{max-width:100%;max-height:86vh;border-radius:10px;background:#fff}
+.imgmodal button{position:absolute;top:14px;inset-inline-start:14px;border:0;background:#fff;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.rbar{height:10px;border-radius:6px;background:#E6EAF3;overflow:hidden}.rbar i{display:block;height:100%;background:var(--navy,#10285E)}
+@media print{
+  body{background:#fff!important}.stage{padding:0!important}
+  .side,.top,.noprint,.toast{display:none!important}
+  .desk{display:block!important;box-shadow:none!important}.main{margin:0!important}.content{padding:0!important}
+  .panel,.stat{break-inside:avoid;box-shadow:none!important}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+
+<!-- ============ الغلاف ============ -->
+<section class="screen active" id="s-cover">
+  <div class="phone cover">
+    <div class="flag"><i></i><i></i><i></i><i></i></div>
+    <div class="cv">
+      <span class="br c1"></span><span class="br c2"></span><span class="br c3"></span><span class="br c4"></span>
+      <div class="top-t in" style="animation-delay:.1s">الإدارة العامة للأدلة الجنائية<small>GENERAL DEPARTMENT OF CRIMINAL EVIDENCE</small></div>
+      <div class="stage-e in" style="animation-delay:.25s"><span class="glow"></span><span class="r2"></span><span class="r1"></span><span class="r3"></span><img data-img="emblem" alt="شعار الإدارة العامة للأدلة الجنائية"></div>
+      <h1 class="in" style="animation-delay:.45s"><span>البحث والتطوير</span>المقترحات والشكاوى</h1>
+      <p class="sub in" style="animation-delay:.6s">نستمع إليك، ونعالج ملاحظاتك بسرّية واحترام.</p>
+      <button class="btn primary go in" style="animation-delay:.75s" data-go="who">ابدأ ←</button>
+      <button class="btn go in" style="animation-delay:.85s;margin-top:10px;background:transparent;border:1.5px solid var(--gold);color:#fff" data-go="track" id="coverTrack">🔎 عندي رمز تتبّع، أبي أتابع طلبي</button>
+      <a href="#" data-go="privacy" id="coverPrivacy" class="go in" style="animation-delay:.95s;display:block;margin-top:14px;color:#E9D9A6;font-size:14px;font-weight:700;text-align:center;text-decoration:underline">🔒 كيف نحمي هويتك؟</a>
+      <div class="pts in" style="animation-delay:.9s"><span>🔒 سرّية</span><span>🔎 رمز تتبّع</span><span>🤝 باحترام</span></div>
+      <div class="rdlogo in" style="animation-delay:1s"><img data-img="rnd" alt=""></div>
+    </div>
+    <div class="flag"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- ============ من أنت؟ ============ -->
+<section class="screen" id="s-who">
+  <div class="phone">
+    <div class="flag"><i></i><i></i><i></i><i></i></div>
+    <div class="hero" style="padding-bottom:62px">
+      <span class="corner-bl" style="bottom:36px"></span><span class="corner-br" style="bottom:36px"></span>
+      <div class="org"><img data-img="emblem" alt=""><div><h3>الإدارة العامة للأدلة الجنائية</h3><small>GENERAL DEPARTMENT OF CRIMINAL EVIDENCE</small></div></div>
+    </div>
+    <div class="sheet" style="margin-top:-38px">
+      <h2>من أنت؟</h2>
+      <p class="lead">اختر صفتك لنعرض لك الخطوات المناسبة.</p>
+      <button class="wcard" data-who="emp">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+        <div><b>موظف في الإدارة</b><span class="d">أعمل في الإدارة العامة للأدلة الجنائية.</span></div>
+      </button>
+      <button class="wcard" data-who="ext" id="wcExt">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg></span>
+        <div><b>من خارج الإدارة</b><span class="d">من جهة أخرى، عسكري أو مدني.</span></div>
+      </button>
+      <div class="rv" id="rvExt">
+        <label class="f">هل أنت:</label>
+        <div class="seg">
+          <button type="button" data-kind="mil"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg>عسكري</button>
+          <button type="button" data-kind="civ"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>مدني</button>
+        </div>
+      </div>
+      <div class="btns"><button class="btn ghost" data-go="cover">رجوع</button></div>
+    </div>
+    <div class="foot"><img data-img="rnd" alt=""><p>جميع البلاغات تُعامل بسرّية تامة</p></div>
+    <div class="flag"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- ============ ① الرئيسية ============ -->
+<section class="screen" id="s-home">
+  <div class="phone">
+    <div class="flag"><i></i><i></i><i></i><i></i></div>
+    <div class="hero">
+      <div class="wm"><img data-img="emblem" alt=""></div>
+      <span class="corner-bl"></span><span class="corner-br"></span>
+      <div class="org">
+        <img data-img="emblem" alt="شعار الإدارة">
+        <div><h3>الإدارة العامة للأدلة الجنائية</h3><small>GENERAL DEPARTMENT OF CRIMINAL EVIDENCE</small></div>
+      </div>
+      <div class="hero-title">
+        <span class="eyebrow">البحث والتطوير</span>
+        <h1>صوتك يصنع الفرق</h1>
+        <p>اقتراحاتك وملاحظاتك تُسمع وتُعالج بسرّية واحترام</p>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div class="whochip">أنت: <b id="whoTxt">موظف في الإدارة</b> · <a href="#" data-go="who">تغيير</a></div>
+      <h2>كيف نقدر نخدمك؟</h2>
+      <p class="lead">اختر نوع الطلب لتبدأ.</p>
+      <div class="choices">
+        <button class="choice sug" data-go="write">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></span>
+          <div><b>اقتراح</b><span>فكرة لتطوير العمل أو تحسين الخدمة.</span></div>
+        </button>
+        <button class="choice cmp" data-go="write">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.6-.8L3 21l1.9-5.3A8.4 8.4 0 1 1 21 11.5z"/><path d="M12 8v4M12 15.5h.01"/></svg></span>
+          <div><b>شكوى</b><span>ملاحظة أو مشكلة تحتاج معالجة.</span></div>
+        </button>
+      </div>
+      <div class="trust">
+        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><p><b>هويتك محمية.</b> يمكنك الإرسال دون كشف اسمك، ولا نسجّل أي بيانات تدلّ عليك.</p></div>
+        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><p><b>رمز تتبّع خاص بك</b> لمتابعة طلبك والاطلاع على الرد.</p></div>
+        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><p><b>حماية واحترام.</b> نلتزم بحماية كل من يتقدّم بحسن نية ومعاملته بكرامة.</p></div>
+      </div>
+    </div>
+
+    <div class="track">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <div><b>عندك رمز تتبّع؟</b>تابع حالة طلبك</div>
+      <button class="btn primary" data-go="track">تتبّع</button>
+    </div>
+
+    <div class="foot"><img data-img="rnd" alt="البحث والتطوير"><p>جميع البلاغات تُعامل بسرّية تامة</p></div>
+    <div class="flag"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- ============ ② كتابة الطلب ============ -->
+<section class="screen" id="s-write">
+  <div class="phone">
+    <div class="flag"><i></i><i></i><i></i><i></i></div>
+    <div class="hero" style="padding-bottom:62px">
+      <span class="corner-bl" style="bottom:36px"></span><span class="corner-br" style="bottom:36px"></span>
+      <div class="org"><img data-img="emblem" alt=""><div><h3>الإدارة العامة للأدلة الجنائية</h3><small>GENERAL DEPARTMENT OF CRIMINAL EVIDENCE</small></div></div>
+    </div>
+    <div class="sheet" style="margin-top:-38px">
+      <div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      <span class="chip cmp" id="wChip">⚖ شكوى</span>
+      <h2 id="wTitle" style="margin-top:8px">اكتب شكواك</h2>
+      <p class="lead">اختر التصنيف ثم الجهة، وبعدها اكتب تفاصيلك.</p>
+
+      <label class="f">التصنيف</label>
+      <select class="sel" id="cat"><option value="">اختر التصنيف…</option><option>بيئة العمل</option><option>إداري</option><option>تقني</option><option>أخرى</option><option>سلوك أو مخالفة</option></select>
+      <div class="note-box rv" id="sensNote">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <p>هذا التصنيف يُعامل <b>بسرّية خاصة</b>، ولا يطّلع عليه إلا المخوَّلون فقط.</p>
+      </div>
+
+      <div class="rv" id="rvScope">
+        <label class="f">موجّه إلى</label>
+        <div class="seg">
+          <button type="button" data-scope="depts"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg>إدارات</button>
+          <button type="button" data-scope="general"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>عام</button>
+        </div>
+      </div>
+
+      <div class="rv" id="rvDept">
+        <label class="f">اختر الإدارة <small id="dCount" style="color:var(--gold-deep);font-weight:700">يمكنك اختيار أكثر من إدارة</small></label>
+        <div class="dlist" id="dlist"></div>
+      </div>
+
+      <div class="rv" id="rvText">
+        <label class="f">اكتب هنا</label>
+        <textarea class="txt" id="wText" maxlength="2000" placeholder="اكتب شكواك بوضوح…"></textarea>
+        <div class="count" id="wCount">0 / 2000</div>
+
+        <label class="f">مرفقات <small>(اختياري)</small></label>
+        <div class="attach" id="attBtn" role="button" tabindex="0">📎 إرفاق صور <small style="color:var(--muted)">(اختياري، حتى 5)</small></div><input type="file" id="attIn" accept="image/jpeg,image/png,image/webp" multiple hidden><div id="attList" class="alist"></div><p class="hint" style="font-size:12.5px;color:var(--muted);margin:6px 0 0">تُحذف من الصور بيانات الكاميرا والموقع تلقائياً قبل الرفع. انتبه: محتوى الصورة نفسه (وجه، ورقة، شاشة) قد يدلّ عليك.</p>
+
+        <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>الموقع<input id="hp" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div id="idBlock">
+          <div class="toggle" id="anonRow">
+            <div><b>إرسال بدون كشف هويتي</b><small id="anonSub">لن يُسجَّل اسمك ولا بيانات جهازك</small></div>
+            <button type="button" class="sw" id="swAnon" aria-label="إرسال بدون كشف الهوية"></button>
+          </div>
+          <div class="note-box rv" id="extNote"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><p>بياناتك مطلوبة للتحقق من الجهة، وتبقى <b>مشفّرة ومخفية</b> عن الإدارة المستلمة.</p></div>
+          <div class="fld" data-f="name"><label class="f">الاسم الثلاثي <small class="rq"></small></label><input class="inp" id="iName" placeholder="الاسم الأول واسم الأب واسم الجد"><div class="err"></div></div>
+          <div class="fld" data-f="dept"><label class="f">الإدارة <small class="rq"></small></label><select class="sel" id="iDept"></select><div class="err"></div></div>
+          <div class="fld" data-f="mil"><label class="f">الرقم العسكري <small class="rq"></small></label><input class="inp" id="iMil" inputmode="numeric" dir="ltr" style="text-align:right"><div class="err"></div></div>
+          <div class="fld" data-f="civ"><label class="f">الرقم المدني <small class="rq"></small></label><input class="inp" id="iCivil" inputmode="numeric" maxlength="12" dir="ltr" style="text-align:right" placeholder="12 رقماً"><div class="count" id="civCount">0 / 12</div><div class="err"></div></div>
+          <div class="fld" data-f="phone"><label class="f">رقم التواصل <small class="rq"></small></label><input class="inp" id="iPhone" type="tel" inputmode="tel" dir="ltr" style="text-align:right"><div class="err"></div></div>
+          <div class="fld" data-f="email"><label class="f">البريد الإلكتروني <small class="rq"></small></label><input class="inp" id="iEmail" type="email" dir="ltr" style="text-align:right" placeholder="name@example.gov"><div class="err"></div></div>
+          <div class="fld" data-f="work"><label class="f">جهة العمل <small class="rq"></small></label><input class="inp" id="iWork"><div class="err"></div></div>
+        </div>
+      </div>
+
+      <div class="btns"><button class="btn ghost" data-go="home">رجوع</button><button class="btn primary rvb" id="sendBtn">إرسال الطلب</button></div>
+    </div>
+    <div class="foot"><img data-img="rnd" alt=""><p>جميع البلاغات تُعامل بسرّية تامة</p></div>
+    <div class="flag"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- ============ ③ تم الإرسال ============ -->
+<section class="screen" id="s-done">
+  <div class="phone">
+    <div class="flag"><i></i><i></i><i></i><i></i></div>
+    <div class="hero" style="padding-bottom:62px">
+      <span class="corner-bl" style="bottom:36px"></span><span class="corner-br" style="bottom:36px"></span>
+      <div class="org"><img data-img="emblem" alt=""><div><h3>الإدارة العامة للأدلة الجنائية</h3><small>GENERAL DEPARTMENT OF CRIMINAL EVIDENCE</small></div></div>
+    </div>
+    <div class="sheet done" style="margin-top:-38px">
+      <div class="okc"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+      <h2>تم استلام طلبك</h2>
+      <p class="lead">شكراً لك. رقم طلبك <b id="doneRef">—</b>.</p>
+      <div class="codebox">
+        <small>رمز التتبّع الخاص بك</small>
+        <div class="code" id="doneCode" dir="ltr">—</div><button class="btn primary small" id="copyCode">نسخ الرمز</button>
+      </div>
+      <div class="note-box" style="text-align:right">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <p id="doneNote"><b>احتفظ بالرمز.</b> هو الوسيلة الوحيدة لمتابعة طلبك، ولا نستطيع استرجاعه.</p>
+      </div>
+      <div class="btns"><button class="btn navy" data-go="track" id="doneTrack">تتبّع طلبي</button><button class="btn ghost" data-go="home">الرئيسية</button></div>
+    </div>
+    <div class="foot"><img data-img="rnd" alt=""><p>جميع البلاغات تُعامل بسرّية تامة</p></div>
+    <div class="flag"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- ============ ④ تتبّع ============ -->
+<section class="screen" id="s-track">
+  <div class="phone">
+    <div class="flag"><i></i><i></i><i></i><i></i></div>
+    <div class="hero" style="padding-bottom:62px">
+      <span class="corner-bl" style="bottom:36px"></span><span class="corner-br" style="bottom:36px"></span>
+      <div class="org"><img data-img="emblem" alt=""><div><h3>الإدارة العامة للأدلة الجنائية</h3><small>GENERAL DEPARTMENT OF CRIMINAL EVIDENCE</small></div></div>
+    </div>
+    <div class="sheet" style="margin-top:-38px">
+      <h2>تتبّع طلبك</h2>
+      <p class="lead">أدخل الرمز الذي حصلت عليه عند الإرسال.</p>
+      <input class="inp" id="trCode" placeholder="RND-XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" style="direction:ltr;text-align:center;font-weight:800;letter-spacing:2px">
+      <div class="err" id="trErr" style="margin-top:8px"></div>
+      <div class="btns"><button class="btn ghost" id="trBack">رجوع</button><button class="btn primary" id="trGo">عرض الحالة</button></div>
+      <div id="trOut"></div>
+    </div>
+    <div class="foot"><img data-img="rnd" alt=""><p>جميع البلاغات تُعامل بسرّية تامة</p></div>
+    <div class="flag"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+
+<!-- ============ كيف نحمي هويتك ============ -->
+<section class="screen" id="s-privacy">
+  <div class="phone">
+    <div class="flag"><i></i><i></i><i></i><i></i></div>
+    <div class="hero" style="padding-bottom:62px">
+      <span class="corner-bl" style="bottom:36px"></span><span class="corner-br" style="bottom:36px"></span>
+      <div class="org"><img data-img="emblem" alt=""><div><h3>الإدارة العامة للأدلة الجنائية</h3><small>GENERAL DEPARTMENT OF CRIMINAL EVIDENCE</small></div></div>
+    </div>
+    <div class="sheet" style="margin-top:-38px">
+      <h2>كيف نحمي هويتك</h2>
+      <p class="lead">ما يلي ما يطبّقه النظام فعلاً، دون مبالغة.</p>
+      <ul class="pv">
+        <li><b>لا نسجّل عنوان الشبكة ولا بصمة جهازك.</b> لا يُحفظ شيء عن جهازك أو موقعك.</li>
+        <li><b>الإرسال دون كشف الهوية (للموظفين):</b> لا يُحفظ أي اسم مع طلبك. تحصل على رمز تتبّع فقط، وهو وسيلتك الوحيدة للمتابعة ولا يمكن استرجاعه إن ضاع.</li>
+        <li><b>إن عرّفت بنفسك:</b> تُحفظ بياناتك مشفّرة بمفتاح منفصل، ولا يراها مدير النظام ضمن عمله اليومي.</li>
+        <li><b>الكشف عن الهوية استثناء:</b> يتطلب صلاحية خاصة وسبباً مكتوباً، ويُسجَّل في سجل لا يمكن تعديله أو حذفه، ويمكن تجميد الميزة بالكامل.</li>
+        <li><b>الإدارات المحوَّل إليها</b> ترى مضمون الطلب فقط، ولا ترى هويتك أبداً.</li>
+        <li><b>رمز التتبّع</b> لا يُخزَّن بصيغته الأصلية، بل كبصمة مشفّرة فقط.</li>
+        <li><b>الإشعارات</b> التي تصل المسؤولين لا تحتوي نص طلبك.</li>
+        <li><b>الصور المرفقة</b> تُنزع منها بيانات الكاميرا والموقع، وتُحفظ في مخزن خاص، وكل مشاهدة لها تُسجَّل.</li>
+      </ul>
+      <div class="note-box" style="margin-top:14px"><p><b>تنبيه صريح:</b> لا نستطيع إخفاء ما تكتبه أنت. إن ذكرتَ في النص أو الصورة ما يدلّ عليك (موقف لا يعرفه غيرك، اسم، وجه) فقد يُستدل على هويتك منه.</p></div>
+      <div class="btns"><button class="btn primary" id="pvBack">فهمت، رجوع</button></div>
+    </div>
+    <div class="foot"><img data-img="rnd" alt=""><p>جميع البلاغات تُعامل بسرّية تامة</p></div>
+    <div class="flag"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+
+<section class="screen" id="s-login">
+  <div class="login">
+    <div class="l">
+      <div>
+        <img class="em" data-img="emblem" alt="">
+        <h2>لوحة إدارة<br>المقترحات والشكاوى</h2>
+        <p>دخول مخصّص للمخوَّلين. جميع العمليات تُسجَّل في سجل التدقيق.</p>
+      </div>
+      <img class="rd" data-img="rnd" alt="">
+    </div>
+    <form class="r" id="loginForm" autocomplete="on">
+      <div class="flag" style="height:5px;border-radius:4px;overflow:hidden;margin-bottom:22px;width:90px"><i></i><i></i><i></i><i></i></div>
+      <h3>تسجيل الدخول</h3>
+      <p class="lead">أدخل بيانات حسابك الشخصي.</p>
+      <label class="f" for="lgEmail">البريد الإلكتروني</label>
+      <input class="inp" id="lgEmail" type="email" autocomplete="username" style="direction:ltr;text-align:left" required>
+      <label class="f" for="lgPass">كلمة المرور</label>
+      <input class="inp" id="lgPass" type="password" autocomplete="current-password" style="direction:ltr;text-align:left" required>
+      <div id="lgMfa" style="display:none">
+        <label class="f" for="lgCode">رمز التحقق الثنائي <small>(من تطبيق المصادقة)</small></label>
+        <input class="inp" id="lgCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="direction:ltr;text-align:center;letter-spacing:8px;font-weight:800">
+      </div>
+      <div class="err" id="lgErr" style="margin-top:8px"></div>
+      <div class="btns"><button class="btn primary" type="submit" id="lgBtn">دخول</button></div>
+      <p style="font-size:13px;margin-top:14px;text-align:center"><a href="#" id="forgot">نسيت كلمة المرور؟</a></p>
+      <p style="font-size:12px;color:var(--muted);margin-top:6px;text-align:center"><a href="#" data-go="cover">← العودة للموقع</a></p>
+    </form>
+  </div>
+</section>
+
+<section class="screen" id="s-setpw">
+  <div class="login">
+    <div class="l">
+      <div><img class="em" data-img="emblem" alt=""><h2>تعيين كلمة المرور</h2><p>اختر كلمة مرور قوية لحسابك. لن يعرفها أحد غيرك.</p></div>
+      <img class="rd" data-img="rnd" alt="">
+    </div>
+    <form class="r" id="pwForm" autocomplete="off">
+      <div class="flag" style="height:5px;border-radius:4px;overflow:hidden;margin-bottom:22px;width:90px"><i></i><i></i><i></i><i></i></div>
+      <h3>كلمة مرور جديدة</h3>
+      <p class="lead" id="pwLead">10 أحرف على الأقل.</p>
+      <label class="f" for="pw1">كلمة المرور</label>
+      <input class="inp" id="pw1" type="password" autocomplete="new-password" style="direction:ltr;text-align:left" required>
+      <label class="f" for="pw2">أعد كتابتها</label>
+      <input class="inp" id="pw2" type="password" autocomplete="new-password" style="direction:ltr;text-align:left" required>
+      <div class="err" id="pwErr" style="margin-top:8px"></div>
+      <div class="btns"><button class="btn primary" type="submit" id="pwBtn">حفظ ودخول</button></div>
+    </form>
+  </div>
+</section>
+
+<section class="screen" id="s-panel"><div class="desk" id="desk"></div></section>
+
+</div>
+
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="test/fake-api.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

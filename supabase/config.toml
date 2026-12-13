@@ -1,0 +1,5 @@
+project_id = "rndfeedback"
+
+# دالة الإرسال للقنوات تُستدعى من pg_cron/pg_net بسرّ مشترك، لا بتوكن مستخدم
+[functions.dispatch]
+verify_jwt = false
