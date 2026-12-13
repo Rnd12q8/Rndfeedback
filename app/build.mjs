@@ -18,7 +18,7 @@ let p = pub;
 p = p.replace(/<select class="sel" id="cat">[\s\S]*?<\/select>/,
   '<select class="sel" id="cat"><option value="">اختر التصنيف…</option><option>بيئة العمل</option><option>إداري</option><option>تقني</option><option>أخرى</option><option>سلوك أو مخالفة</option></select>');
 // عبارات ألطف بدل "لا انتقام"
-p = p.replace('<span>🛡 لا انتقام</span>', '<span>🤝 باحترام</span>');
+p = p.replace('<span>🛡 لا انتقام</span>', '');
 p = p.replace('<b>لا انتقام.</b> نلتزم بحماية كل من يتقدّم بحسن نية.', '<b>حماية واحترام.</b> نلتزم بحماية كل من يتقدّم بحسن نية ومعاملته بكرامة.');
 // زر التتبّع في الغلاف (لمن عنده رمز ويريد المتابعة فقط)
 p = p.replace(/(<button class="btn primary go in"[^>]*data-go="who">[^<]*<\/button>)/,
@@ -36,7 +36,7 @@ p = p.replace(/<div class="attach">.*?<\/div>/s, '<div class="attach" id="attBtn
 // رابط الخصوصية في الغلاف
 p = p.replace('id="coverTrack">', 'id="coverTrack">');
 p = p.replace(/(<button class="btn go in"[^>]*id="coverTrack">[^<]*<\/button>)/,
-  '$1\n      <a href="#" data-go="privacy" id="coverPrivacy" class="go in" style="animation-delay:.95s;display:block;margin-top:14px;color:#E9D9A6;font-size:14px;font-weight:700;text-align:center;text-decoration:underline">🔒 كيف نحمي هويتك؟</a>');
+  '$1\n      <a href="#" data-go="privacy" id="coverPrivacy" class="go in" style="animation-delay:.95s;display:block;margin-top:14px;color:#E9D9A6;font-size:14px;font-weight:700;text-align:center;text-decoration:underline">🔒 كيف نحمي هويتك؟</a>\n      <a href="#" id="coverQr" class="go in" style="animation-delay:1s;display:block;margin-top:10px;color:#E9D9A6;font-size:14px;font-weight:700;text-align:center;text-decoration:underline">📱 رمز QR للموقع</a>');
 // فخ البوتات (مخفي عن البشر)
 p = p.replace('<div id="idBlock">', '<div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>الموقع<input id="hp" name="website" tabindex="-1" autocomplete="off"></label></div>\n        <div id="idBlock">');
 // شاشة التتبّع: ديناميكية بالكامل

@@ -206,6 +206,9 @@ const ok = (c, m) => { if (c) { passes++; } else { fails++; console.log('FAIL:',
 
   // ---- صفحة الخصوصية ----
   await page.evaluate(() => window.__app.show('cover'));
+  ok(!(await page.textContent('#s-cover')).includes('باحترام'), 'word removed from cover');
+  await page.click('#coverQr'); ok(await page.locator('.imgmodal img[src="assets/site-qr.png"]').count() === 1, 'cover QR modal opens');
+  await page.click('.imgmodal button'); ok(await page.locator('.imgmodal').count() === 0, 'QR modal closes');
   await page.click('#coverPrivacy'); ok(await vis('#s-privacy.active'), 'privacy screen opens from cover');
   ok((await page.textContent('#s-privacy')).includes('لا نسجّل عنوان الشبكة'), 'privacy text present');
   await page.click('#pvBack'); ok(await vis('#s-cover.active'), 'privacy back returns to cover');

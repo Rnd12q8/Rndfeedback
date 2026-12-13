@@ -231,6 +231,12 @@ $('#attIn').addEventListener('change', async (e) => {
 document.addEventListener('click', (e) => {
   const x = e.target.closest('[data-attx]'); if (x) { const i = Number(x.dataset.attx); if (ATT[i]) URL.revokeObjectURL(ATT[i].url); ATT.splice(i, 1); attRender(); }
 });
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#coverQr')) return; e.preventDefault();
+  const m = document.createElement('div'); m.className = 'imgmodal';
+  m.innerHTML = '<div style="background:#fff;border-radius:16px;padding:20px;max-width:340px;text-align:center" id="qrBox"><b style="font-size:17px">امسح الرمز لفتح الموقع</b><img src="assets/site-qr.png" alt="رمز QR للموقع" style="width:100%;margin:12px 0"><div style="direction:ltr;font-weight:800;margin-bottom:12px">rndfeedback.netlify.app</div><div style="display:grid;gap:8px"><a class="btn primary" href="assets/site-qr.png" download="rnd-feedback-qr.png" style="text-decoration:none;text-align:center">⬇ تنزيل الصورة</a><a class="btn ghost" href="qr.html" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">🖨 ملصق للطباعة</a></div></div><button type="button">إغلاق</button>';
+  m.addEventListener('click', (ev) => { if (!ev.target.closest('#qrBox') || ev.target.tagName === 'BUTTON') m.remove(); }); document.body.appendChild(m);
+});
 $('#pvBack').addEventListener('click', () => show(['privacy', 'panel', 'login', 'setpw'].includes(prevScreen) ? 'cover' : prevScreen));
 
 /* ======================================================================
