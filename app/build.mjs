@@ -47,7 +47,7 @@ p = p.slice(0, trS) + `<!-- ============ ④ تتبّع ============ -->
     <div class="flag"><i></i><i></i><i></i><i></i></div>
     <div class="hero" style="padding-bottom:62px">
       <span class="corner-bl" style="bottom:36px"></span><span class="corner-br" style="bottom:36px"></span>
-      <div class="org"><img data-img="emblem" alt=""><div><h3>الإدارة العامة للأدلة الجنائية</h3><small>GENERAL DEPARTMENT OF CRIMINAL EVIDENCE</small></div></div>
+      <div class="org"><img data-img="emblem" alt=""><div><h3>الإدارة العامة للأدلة الجنائية</h3><small>GENERAL DEPARTMENT OF FORENSIC SCIENCE</small></div></div>
     </div>
     <div class="sheet" style="margin-top:-38px">
       <h2>تتبّع طلبك</h2>
@@ -69,7 +69,7 @@ p = p.slice(0, trS) + `<!-- ============ ④ تتبّع ============ -->
     <div class="flag"><i></i><i></i><i></i><i></i></div>
     <div class="hero" style="padding-bottom:62px">
       <span class="corner-bl" style="bottom:36px"></span><span class="corner-br" style="bottom:36px"></span>
-      <div class="org"><img data-img="emblem" alt=""><div><h3>الإدارة العامة للأدلة الجنائية</h3><small>GENERAL DEPARTMENT OF CRIMINAL EVIDENCE</small></div></div>
+      <div class="org"><img data-img="emblem" alt=""><div><h3>الإدارة العامة للأدلة الجنائية</h3><small>GENERAL DEPARTMENT OF FORENSIC SCIENCE</small></div></div>
     </div>
     <div class="sheet" style="margin-top:-38px">
       <h2>كيف نحمي هويتك</h2>
